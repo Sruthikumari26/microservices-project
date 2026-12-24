@@ -16,9 +16,8 @@ FROM python:3.10.8-slim@sha256:49749648f4426b31b20fca55ad854caa55ff59dc604f2f76b
 
 FROM base as builder
 
-RUN apt-get -qq update \
-    && apt-get install -y --no-install-recommends \
-        wget g++ \
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends wget g++ \
     && rm -rf /var/lib/apt/lists/*
 
 # Download the grpc health probe
